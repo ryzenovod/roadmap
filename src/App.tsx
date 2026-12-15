@@ -566,8 +566,8 @@ export default function App() {
   const CustomChartTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3 rounded-xl shadow-lg text-xs font-semibold text-slate-800 dark:text-slate-100">
-          <p className="border-b pb-1 mb-1.5 border-slate-155 dark:border-slate-700 font-bold">{label}</p>
+        <div className="bg-secondary border border-slate-200 dark:border-slate-700 p-3 rounded-xl shadow-lg text-xs font-semibold text-slate-800 dark:text-slate-100">
+          <p className="border-b pb-1 mb-1.5 border-slate-200 dark:border-slate-700 font-bold">{label}</p>
           {payload.map((p: any, idx: number) => (
             <p key={idx} className="flex items-center gap-2" style={{ color: p.color || p.fill }}>
               <span className="w-2 h-2 rounded-full inline-block" style={{ backgroundColor: p.color || p.fill }} />
@@ -581,7 +581,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-purple-200 dark:selection:bg-indigo-900 dark:selection:text-indigo-200 selection:text-purple-900 transition-colors duration-300">
+    <div className="min-h-screen bg-background text-foreground font-sans antialiased selection:bg-purple-200 dark:selection:bg-indigo-900 dark:selection:text-indigo-200 selection:text-purple-900 transition-colors duration-300">
       
       {/* Heavy Confetti bursts when 100% progress completes */}
       {progressPercent === 100 && !shouldReduceMotion && <ConfettiBurst />}
@@ -590,7 +590,7 @@ export default function App() {
       <div className="fixed top-4 right-4 z-40 no-print">
         <button
           onClick={() => setTheme(prev => prev === "light" ? "dark" : "light")}
-          className="p-3 bg-white dark:bg-slate-800 text-slate-800 dark:text-yellow-400 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full shadow-lg border border-slate-200 dark:border-slate-700 transition-all cursor-pointer active:scale-95 flex items-center justify-center"
+          className="p-3 bg-secondary text-slate-800 dark:text-yellow-400 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full shadow-lg border border-slate-200 dark:border-slate-700 transition-all cursor-pointer active:scale-95 flex items-center justify-center"
           aria-label={theme === "light" ? "Оформить в тёмную тему" : "Оформить в светлую тему"}
           title={theme === "light" ? "Включить тёмную тему" : "Включить светлую тему"}
         >
@@ -610,11 +610,11 @@ export default function App() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-2xl border-2 border-red-200 dark:border-red-900"
+              className="w-full max-w-md bg-card rounded-2xl p-6 shadow-2xl border-2 border-red-200 dark:border-red-900"
             >
               <div className="flex items-center gap-3 text-red-600 dark:text-red-400 mb-4">
                 <AlertTriangle className="w-8 h-8" />
-                <h3 className="text-lg font-extrabold">Внимание: Каскадный откат!</h3>
+                <h3 className="text-lg font-semibold">Внимание: Каскадный откат!</h3>
               </div>
               <p className="text-sm text-gray-700 dark:text-slate-200 leading-relaxed mb-4">
                 Вы собираетесь вернуть в работу этап <strong className="text-black dark:text-white">#{pendingUndo.nodeId}</strong>.
@@ -625,7 +625,7 @@ export default function App() {
                   const dNode = nodeMap.get(dId);
                   return (
                     <div key={dId} className="text-xs font-semibold text-red-800 dark:text-red-300 flex items-center gap-1.5">
-                      <span className="bg-red-200 dark:bg-red-900 text-red-950 dark:text-red-200 px-1 py-0.2 rounded text-[10px]">#{dId}</span>
+                      <span className="bg-red-200 dark:bg-red-900 text-red-950 dark:text-red-200 px-1 py-0.5 rounded text-[10px]">#{dId}</span>
                       <span className="truncate">{dNode?.title}</span>
                     </div>
                   );
@@ -634,13 +634,13 @@ export default function App() {
               <div className="flex items-center justify-end gap-3 text-sm">
                 <button
                   onClick={() => setPendingUndo(null)}
-                  className="px-4 py-2 border rounded-xl hover:bg-gray-100 dark:hover:bg-slate-800 dark:border-slate-700 font-bold transition-all cursor-pointer text-gray-700 dark:text-slate-205"
+                  className="px-4 py-2 border rounded-xl hover:bg-gray-100 dark:hover:bg-slate-800 dark:border-slate-700 font-bold transition-all cursor-pointer text-gray-700 dark:text-slate-200"
                 >
                   Отмена
                 </button>
                 <button
                   onClick={confirmCascadeUndo}
-                  className="px-4 py-2 bg-red-600 hover:bg-red-700 font-black text-white rounded-xl shadow-md transition-all cursor-pointer"
+                  className="px-4 py-2 bg-red-600 hover:bg-red-700 font-semibold text-white rounded-xl shadow-md transition-all cursor-pointer"
                 >
                   Продолжить сброс
                 </button>
@@ -658,7 +658,7 @@ export default function App() {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-[32px] p-8 shadow-2xl border border-indigo-100 dark:border-indigo-950 text-center relative overflow-hidden"
+              className="w-full max-w-lg bg-card rounded-[32px] p-8 shadow-2xl border border-indigo-100 dark:border-indigo-950 text-center relative overflow-hidden"
             >
               <div className="absolute top-0 left-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
               <div className="absolute bottom-0 right-0 w-32 h-32 bg-indigo-500/10 rounded-full blur-2xl pointer-events-none"></div>
@@ -667,20 +667,20 @@ export default function App() {
                 <CheckCircle2 className="w-10 h-10 text-emerald-600 dark:text-emerald-400" />
               </div>
 
-              <h2 className="text-3xl font-black text-slate-900 dark:text-white leading-tight mb-3">
+              <h2 className="text-3xl font-semibold text-foreground leading-tight mb-3">
                 Поток программы завершен! 🎉
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-300 font-medium mb-6 leading-relaxed">
                 Вы успешно отметили выполненными и согласовали все 18 этапов дорожной карты образовательной программы ДПО!
               </p>
 
-              <div className="bg-slate-50 dark:bg-slate-800/80 rounded-2xl p-4 text-xs font-semibold text-slate-500 dark:text-slate-400 mb-6 border border-slate-100 dark:border-slate-800 leading-normal">
+              <div className="bg-slate-50 dark:bg-slate-800/80 rounded-2xl p-4 text-xs font-semibold text-muted-foreground mb-6 border border-border leading-normal">
                 Благодаря слаженной совместной работе ВУЗа и компании все параллельные процессы подготовки и отборы кандидатов успешно завершены.
               </div>
 
               <button
                 onClick={() => setShowCelebrationOverlay(false)}
-                className="w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold uppercase tracking-widest rounded-xl transition-all shadow-md active:scale-95 cursor-pointer"
+                className="w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold uppercase tracking-widest rounded-xl transition-all shadow-md active:scale-95 cursor-pointer"
               >
                 Отлично, закрыть
               </button>
@@ -705,19 +705,19 @@ export default function App() {
       </AnimatePresence>
 
       {/* Hero Section */}
-      <header className="relative bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 py-16 px-4 md:px-8 text-center bg-gradient-to-b from-indigo-50/50 via-white to-white dark:from-slate-900 dark:to-slate-950 no-print">
+      <header className="relative bg-background border-b border-border py-12 md:py-16 px-4 md:px-8 text-center no-print">
         <div className="max-w-4xl mx-auto flex flex-col items-center">
           
           {/* Scientific Validation Pill */}
-          <div className="mb-6 inline-flex items-center gap-2 bg-white/85 dark:bg-slate-800 border dark:border-slate-700 text-[11px] font-black uppercase tracking-widest text-[#5C9A3D] dark:text-emerald-400 px-3.5 py-1.5 rounded-full shadow-sm ring-1 ring-emerald-500/10">
-            <ShieldCheck className="w-4 h-4 text-[#5C9A3D] dark:text-emerald-400" />
+          <div className="mb-6 inline-flex items-center gap-2 bg-card border border-border text-[11px] font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400 px-3.5 py-1.5 rounded-full shadow-sm ring-1 ring-emerald-500/10">
+            <ShieldCheck className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
             <span>DAG Графа Валидирован: {dagValidation.totalNodes} этапов, циклов нет</span>
           </div>
 
           <motion.h1
             initial={shouldReduceMotion ? {} : { opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-3px md:text-5xl font-black tracking-tight text-slate-950 dark:text-white mb-4 leading-none"
+            className="text-3xl md:text-5xl font-semibold tracking-tight text-foreground mb-4 leading-none"
           >
             Дорожная карта запуска образовательной программы
           </motion.h1>
@@ -734,10 +734,10 @@ export default function App() {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={handlePrint}
-              className="px-5 py-2.5 bg-white dark:bg-slate-800 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-205 border-2 border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition-all active:scale-95 shadow-sm flex items-center gap-2 cursor-pointer"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 h-10 rounded-md px-6 has-[>svg]:px-4 text-foreground cursor-pointer"
               title="Сгенерировать высококачественную печатную версию или PDF-документ"
             >
-              <Printer className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+              <Printer className="w-4 h-4 text-muted-foreground" />
               Распечатать / PDF
             </button>
             <button
@@ -745,7 +745,7 @@ export default function App() {
                 const doc = document.getElementById("analytics-dashboard-panel");
                 doc?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="px-5 py-2.5 bg-white dark:bg-slate-800 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-205 border-2 border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition-all active:scale-95 shadow-sm flex items-center gap-2 cursor-pointer"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 h-10 rounded-md px-6 has-[>svg]:px-4 text-foreground cursor-pointer"
             >
               <BarChart4 className="w-4 h-4 text-indigo-500" />
               Аналитика ДПО
@@ -755,7 +755,7 @@ export default function App() {
                 const doc = document.getElementById("jira-export-panel");
                 doc?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="px-5 py-2.5 bg-white dark:bg-slate-800 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-205 border-2 border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition-all active:scale-95 shadow-sm flex items-center gap-2 cursor-pointer"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 h-10 rounded-md px-6 has-[>svg]:px-4 text-foreground cursor-pointer"
             >
               <HardDriveUpload className="w-4 h-4 text-purple-600 dark:text-purple-400" />
               Параметры Jira
@@ -770,7 +770,7 @@ export default function App() {
           "border rounded-2xl p-5 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4 transition-all duration-300",
           progressPercent === 100
             ? "border-emerald-500 bg-emerald-50/20 dark:bg-emerald-950/20 shadow-emerald-100/10"
-            : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+            : "bg-card border-border"
         )}>
           <div className="flex items-center gap-4 w-full md:w-auto">
             <div className={cn(
@@ -783,9 +783,9 @@ export default function App() {
             </div>
             <div className="space-y-1 w-full md:w-auto">
               <div className="flex flex-wrap items-center gap-2">
-                <h4 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">Прогресс регламента программы</h4>
+                <h4 className="text-sm font-semibold text-foreground uppercase tracking-wider">Прогресс регламента программы</h4>
                 {progressPercent === 100 ? (
-                  <span className="inline-flex items-center gap-1 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-250 text-[10px] font-black px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800 uppercase tracking-wider">
+                  <span className="inline-flex items-center gap-1 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200 text-[10px] font-semibold px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800 uppercase tracking-wider">
                     <CheckCircle2 className="w-3 h-3" />
                     100% Завершено
                   </span>
@@ -794,7 +794,7 @@ export default function App() {
                 )}
               </div>
               <div className="flex items-center gap-3 w-full md:w-80">
-                <div className="w-full bg-slate-105 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden border border-slate-200/50 dark:border-slate-700">
+                <div className="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden border border-slate-200/50 dark:border-slate-700">
                   <motion.div
                     className={cn(
                       "h-full",
@@ -808,7 +808,7 @@ export default function App() {
                   />
                 </div>
                 <span className={cn(
-                  "text-sm font-black",
+                  "text-sm font-semibold",
                   progressPercent === 100 ? "text-emerald-600 dark:text-emerald-400" : "text-indigo-600 dark:text-indigo-400"
                 )}>{progressPercent}%</span>
               </div>
@@ -817,7 +817,7 @@ export default function App() {
           
           <div className="flex items-center gap-2">
             {progressPercent === 100 && (
-              <span className="text-xs font-extrabold text-emerald-700 dark:text-emerald-400 hidden lg:inline uppercase tracking-wide">
+              <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hidden lg:inline uppercase tracking-wide">
                 Поток программы завершен!
               </span>
             )}
@@ -838,17 +838,17 @@ export default function App() {
 
       {/* Interactive Flow Helper Hint explaining interrelationships clearly */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 mb-6 interactive-hint no-print">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl shadow-sm text-left space-y-3">
-          <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+        <div className="bg-card border border-border p-6 rounded-2xl shadow-sm text-left space-y-3">
+          <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
             <Info className="w-4 h-4 text-indigo-500" />
             Как устроена последовательность и связь между этапами обучения?
           </h4>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-semibold">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-muted-foreground leading-relaxed font-semibold">
             <p>
               Все шаги нашей дорожной карты связаны друг с другом в единую цепь. Задачи выстроены в строгой логической зависимости: вы не сможете начать новый этап, пока не завершены предшествующие подготовительные задачи. Например, совместная подготовка преподавательских материалов или сбор учебных анкет от ВУЗа и компании логически заблокированы до тех пор, пока стороны не утвердят общие графики, сроки и форматы.
             </p>
             <p>
-              Чтобы легко увидеть, какие задачи влияют на запуск других, просто **наведите курсор на любую карточку**: те этапы, которые обязательно нужно выполнить до неё, подсветятся <span className="text-emerald-600 dark:text-emerald-400 font-bold">зелёным цветом</span>, а те шаги, которые станут доступны только после текущей задачи, подсветятся <span className="text-amber-600 dark:text-amber-400 font-bold">янтарным цветом</span>.
+              Чтобы легко увидеть, какие задачи влияют на запуск других, просто наведите курсор на любую карточку: те этапы, которые обязательно нужно выполнить до неё, подсветятся <span className="text-emerald-600 dark:text-emerald-400 font-bold">зелёным цветом</span>, а те шаги, которые станут доступны только после текущей задачи, подсветятся <span className="text-amber-600 dark:text-amber-400 font-bold">янтарным цветом</span>.
             </p>
           </div>
         </div>
@@ -957,14 +957,14 @@ export default function App() {
 
       {/* Участники и уведомления о прогрессе */}
       <section id="participants-emails-panel" className="max-w-7xl mx-auto px-4 md:px-8 mb-12 jira-block no-print" aria-label="Контакты участников">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-left p-6 rounded-3xl shadow-sm space-y-6">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-slate-100 dark:border-slate-850 pb-4 gap-3">
+        <div className="bg-card border border-border text-left p-6 rounded-3xl shadow-sm space-y-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-border pb-4 gap-3">
             <div>
-              <h3 className="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
                 <Users className="text-indigo-600 dark:text-indigo-400 w-5 h-5" />
                 Контакты и уведомления участников программы "Школа HR"
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <p className="text-xs text-muted-foreground mt-1">
                 Настройте электронные адреса ответственных лиц и отправьте им уведомление о текущем статусе дорожной карты программы ДПО.
               </p>
             </div>
@@ -973,7 +973,7 @@ export default function App() {
                 const emailsList = Object.values(roleEmails).filter(Boolean).join(", ");
                 triggerNotification(`Уведомление об актуальном статусе (${progressPercent}%) успешно отправлено на адреса: ${emailsList}`);
               }}
-              className="px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold uppercase tracking-widest rounded-xl transition-all shadow-md active:scale-95 flex items-center gap-2 cursor-pointer w-full sm:w-auto justify-center"
+              className="px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold uppercase tracking-widest rounded-xl transition-all shadow-md active:scale-95 flex items-center gap-2 cursor-pointer w-full sm:w-auto justify-center"
             >
               <CheckSquare className="w-4 h-4" />
               Оповестить участников по почте
@@ -982,12 +982,12 @@ export default function App() {
 
           <div>
             <div className="space-y-3">
-              <h4 className="text-xs font-black text-slate-500 dark:text-slate-450 uppercase tracking-widest">Адреса электронной почты участников (Role Emails)</h4>
+              <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Адреса электронной почты участников (Role Emails)</h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs">
                 {Object.keys(roleEmails).map((role) => (
                   <div key={role} className="flex flex-col gap-1.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700">
-                    <span className="font-extrabold text-slate-700 dark:text-slate-300 capitalize text-[11px] flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 font-extrabold"></span>
+                    <span className="font-semibold text-slate-700 dark:text-slate-300 capitalize text-[11px] flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 font-semibold"></span>
                       Исполнитель: {role}
                     </span>
                     <input
@@ -1012,21 +1012,21 @@ export default function App() {
       <section id="analytics-dashboard-panel" className="relative max-w-7xl mx-auto px-4 md:px-8 mb-16 no-print" aria-labelledby="analytics-dashboard-title">
         
         {/* Flow Selector Header */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 md:p-8 shadow-sm space-y-8 text-left">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-slate-100 dark:border-slate-800 pb-6">
+        <div className="bg-card border border-border rounded-3xl p-6 md:p-8 shadow-sm space-y-8 text-left">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-border pb-6">
             <div className="space-y-1">
-              <h2 id="analytics-dashboard-title" className="text-xl md:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+              <h2 id="analytics-dashboard-title" className="text-xl md:text-2xl font-semibold text-foreground flex items-center gap-2">
                 <BarChart4 className="w-6 h-6 text-indigo-500" />
                 АНАЛИТИКА ПРОШЛЫХ ПОТОКОВ
               </h2>
-              <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 max-w-3xl">
+              <p className="text-xs md:text-sm text-muted-foreground max-w-3xl">
                 Интерактивный дашборд обратной связи слушателей. Данные автоматически агрегируются на основе логов опросов по двум независимым потокам.
               </p>
             </div>
             
             {/* Stream filter dropdown */}
-            <div className="flex items-center gap-2 bg-slate-50 dark:bg-slate-800 border dark:border-slate-700 p-2 rounded-xl self-start lg:self-auto shadow-inner">
-              <label htmlFor="flow-dashboard-select" className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 px-2 flex items-center gap-1">
+            <div className="flex items-center gap-2 bg-slate-50 dark:bg-slate-800 border border-border p-2 rounded-xl self-start lg:self-auto shadow-inner">
+              <label htmlFor="flow-dashboard-select" className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground px-2 flex items-center gap-1">
                 <Filter className="w-3.5 h-3.5" />
                 ПОТОК ДАННЫХ:
               </label>
@@ -1037,7 +1037,7 @@ export default function App() {
                   setSelectedFlow(e.target.value as FeedbackFlowId);
                   setShowAllResponses(false);
                 }}
-                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-750 rounded-lg px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-200 cursor-pointer outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                className="bg-card border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-slate-800 dark:text-slate-200 cursor-pointer outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
               >
                 <option value="all">Все потоки (25 ответов)</option>
                 <option value="flow-2024">Поток 2024 (12 ответов)</option>
@@ -1050,80 +1050,80 @@ export default function App() {
           <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
             
             {/* 1. Responses */}
-            <div className="bg-slate-50 dark:bg-slate-850 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 flex flex-col justify-between gap-2 shadow-sm min-h-[110px]">
+            <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-2xl border border-border flex flex-col justify-between gap-2 shadow-sm min-h-[110px]">
               <div className="flex justify-between items-start text-slate-400">
-                <span className="text-[10px] font-black uppercase tracking-wider">Ответов в потоке</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider">Ответов в потоке</span>
                 <Users className="w-4 h-4 text-slate-400" />
               </div>
               <div>
-                <div className="text-3xl font-black text-slate-900 dark:text-white">{dashboardStats.total}</div>
-                <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">заполненных анкет</div>
+                <div className="text-3xl font-semibold text-foreground">{dashboardStats.total}</div>
+                <div className="text-[10px] text-muted-foreground mt-0.5">заполненных анкет</div>
               </div>
             </div>
 
             {/* 2. Practical Value */}
-            <div className="bg-slate-50 dark:bg-slate-850 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 flex flex-col justify-between gap-2 shadow-sm min-h-[110px]">
+            <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-2xl border border-border flex flex-col justify-between gap-2 shadow-sm min-h-[110px]">
               <div className="flex justify-between items-start text-slate-400">
-                <span className="text-[10px] font-black uppercase tracking-wider">Практическая польза</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider">Практическая польза</span>
                 <TrendingUp className="w-4 h-4 text-emerald-500" />
               </div>
               <div>
-                <div className="text-3xl font-black text-emerald-600 dark:text-emerald-400 flex items-baseline gap-1">
+                <div className="text-3xl font-semibold text-emerald-600 dark:text-emerald-400 flex items-baseline gap-1">
                   {dashboardStats.avgPractical}
                   <span className="text-sm font-semibold select-none text-slate-400">/ 5</span>
                 </div>
-                <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">средняя оценка пользы</div>
+                <div className="text-[10px] text-muted-foreground mt-0.5">средняя оценка пользы</div>
               </div>
             </div>
 
             {/* 3. Teaching quality */}
-            <div className="bg-slate-50 dark:bg-slate-850 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 flex flex-col justify-between gap-2 shadow-sm min-h-[110px]">
+            <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-2xl border border-border flex flex-col justify-between gap-2 shadow-sm min-h-[110px]">
               <div className="flex justify-between items-start text-slate-400">
-                <span className="text-[10px] font-black uppercase tracking-wider">Методы и преподавание</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider">Методы и преподавание</span>
                 <Award className="w-4 h-4 text-indigo-500" />
               </div>
               <div>
-                <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 flex items-baseline gap-1">
+                <div className="text-3xl font-semibold text-indigo-600 dark:text-indigo-400 flex items-baseline gap-1">
                   {dashboardStats.avgTeaching}
                   <span className="text-sm font-semibold select-none text-slate-400">/ 5</span>
                 </div>
-                <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">оценка преподавателей</div>
+                <div className="text-[10px] text-muted-foreground mt-0.5">оценка преподавателей</div>
               </div>
             </div>
 
             {/* 4. Full satisfaction */}
-            <div className="bg-slate-50 dark:bg-slate-850 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 flex flex-col justify-between gap-2 shadow-sm min-h-[110px]">
+            <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-2xl border border-border flex flex-col justify-between gap-2 shadow-sm min-h-[110px]">
               <div className="flex justify-between items-start text-slate-400">
-                <span className="text-[10px] font-black uppercase tracking-wider">Полная удовлетворённость</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider">Полная удовлетворённость</span>
                 <Smile className="w-4 h-4 text-amber-500" />
               </div>
               <div>
-                <div className="text-3xl font-black text-amber-600 dark:text-amber-400">{dashboardStats.satisfaction}%</div>
-                <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">высочайшая оценка ДПО</div>
+                <div className="text-3xl font-semibold text-amber-600 dark:text-amber-400">{dashboardStats.satisfaction}%</div>
+                <div className="text-[10px] text-muted-foreground mt-0.5">высочайшая оценка ДПО</div>
               </div>
             </div>
 
             {/* 5. Recommended ratio */}
-            <div className="bg-slate-50 dark:bg-slate-850 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 flex flex-col justify-between gap-2 shadow-sm min-h-[110px]">
+            <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-2xl border border-border flex flex-col justify-between gap-2 shadow-sm min-h-[110px]">
               <div className="flex justify-between items-start text-slate-400">
-                <span className="text-[10px] font-black uppercase tracking-wider">Рекомендации</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider">Рекомендации</span>
                 <ThumbsUp className="w-4 h-4 text-[#8E55B5]" />
               </div>
               <div>
-                <div className="text-3xl font-black text-[#8E55B5] dark:text-purple-400">{dashboardStats.recommend}%</div>
-                <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">готовы рекомендовать</div>
+                <div className="text-3xl font-semibold text-[#8E55B5] dark:text-purple-400">{dashboardStats.recommend}%</div>
+                <div className="text-[10px] text-muted-foreground mt-0.5">готовы рекомендовать</div>
               </div>
             </div>
 
             {/* 6. Expectations met */}
-            <div className="bg-slate-50 dark:bg-slate-850 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 flex flex-col justify-between gap-2 shadow-sm min-h-[110px]">
+            <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-2xl border border-border flex flex-col justify-between gap-2 shadow-sm min-h-[110px]">
               <div className="flex justify-between items-start text-slate-400">
-                <span className="text-[10px] font-black uppercase tracking-wider">Оправданность ожиданий</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider">Оправданность ожиданий</span>
                 <Target className="w-4 h-4 text-sky-500" />
               </div>
               <div>
-                <div className="text-3xl font-black text-sky-600 dark:text-sky-400">{dashboardStats.expectationsRatio}%</div>
-                <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">соответствие запросам</div>
+                <div className="text-3xl font-semibold text-sky-600 dark:text-sky-400">{dashboardStats.expectationsRatio}%</div>
+                <div className="text-[10px] text-muted-foreground mt-0.5">соответствие запросам</div>
               </div>
             </div>
           </div>
@@ -1132,8 +1132,8 @@ export default function App() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
             
             {/* Chart 1: Acquisition Channels */}
-            <div className="p-5 border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-850/50 rounded-2xl flex flex-col gap-4">
-              <h4 className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5 pb-2 border-b dark:border-slate-800">
+            <div className="p-5 border border-border bg-slate-50/50 dark:bg-slate-800/50 rounded-2xl flex flex-col gap-4">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5 pb-2 border-b dark:border-slate-800">
                 📢 КАНАЛЫ ПРИВЛЕЧЕНИЯ СЛУШАТЕЛЕЙ
               </h4>
               <div className="w-full h-64 text-xs font-semibold">
@@ -1153,8 +1153,8 @@ export default function App() {
             </div>
 
             {/* Chart 2: Listener course */}
-            <div className="p-5 border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-850/50 rounded-2xl flex flex-col gap-4">
-              <h4 className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5 pb-2 border-b dark:border-slate-800">
+            <div className="p-5 border border-border bg-slate-50/50 dark:bg-slate-800/50 rounded-2xl flex flex-col gap-4">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5 pb-2 border-b dark:border-slate-800">
                 🎓 РАСПРЕДЕЛЕНИЕ СЛУШАТЕЛЕЙ ПО КУРСАМ
               </h4>
               <div className="w-full h-64 text-xs font-semibold">
@@ -1183,8 +1183,8 @@ export default function App() {
             </div>
 
             {/* Chart 3: Expectations met */}
-            <div className="p-5 border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-850/50 rounded-2xl flex flex-col gap-4">
-              <h4 className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5 pb-2 border-b dark:border-slate-800">
+            <div className="p-5 border border-border bg-slate-50/50 dark:bg-slate-800/50 rounded-2xl flex flex-col gap-4">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5 pb-2 border-b dark:border-slate-800">
                 🎯 СООТВЕТСТВИЕ СОДЕРЖАНИЯ ОЖИДАНИЯМ
               </h4>
               <div className="w-full h-64 text-xs font-semibold">
@@ -1212,8 +1212,8 @@ export default function App() {
             </div>
 
             {/* Chart 4: Grouped 1-5 ratings */}
-            <div className="p-5 border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-850/50 rounded-2xl flex flex-col gap-4">
-              <h4 className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5 pb-2 border-b dark:border-slate-800">
+            <div className="p-5 border border-border bg-slate-50/50 dark:bg-slate-800/50 rounded-2xl flex flex-col gap-4">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5 pb-2 border-b dark:border-slate-800">
                 ⭐ РАСПРЕДЕЛЕНИЕ ОЦЕНОК ПО ШКАЛЕ 1–5
               </h4>
               <div className="w-full h-64 text-xs font-semibold">
@@ -1231,8 +1231,8 @@ export default function App() {
             </div>
 
             {/* Chart 5: Overall satisfaction */}
-            <div className="p-5 border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-850/50 rounded-2xl flex flex-col gap-4">
-              <h4 className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5 pb-2 border-b dark:border-slate-800">
+            <div className="p-5 border border-border bg-slate-50/50 dark:bg-slate-800/50 rounded-2xl flex flex-col gap-4">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5 pb-2 border-b dark:border-slate-800">
                 😊 ОБЩАЯ УДОВЛЕТВОРЁННОСТЬ СЛУШАТЕЛЕЙ
               </h4>
               <div className="w-full h-64 text-xs font-semibold">
@@ -1248,8 +1248,8 @@ export default function App() {
             </div>
 
             {/* Chart 6: Willingness to recommend */}
-            <div className="p-5 border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-850/50 rounded-2xl flex flex-col gap-4">
-              <h4 className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5 pb-2 border-b dark:border-slate-800">
+            <div className="p-5 border border-border bg-slate-50/50 dark:bg-slate-800/50 rounded-2xl flex flex-col gap-4">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5 pb-2 border-b dark:border-slate-800">
                 📣 ГОТОВНОСТЬ РЕКОМЕНДОВАТЬ ПРОГРАММУ
               </h4>
               <div className="w-full h-64 text-xs font-semibold">
@@ -1279,7 +1279,7 @@ export default function App() {
 
           {/* Text analytics Section: keyword based aggregations */}
           <div className="space-y-4 pt-4">
-            <h3 className="text-sm font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
               <Sparkles className="w-5 h-5 text-indigo-500" />
               РЕЗУЛЬТАТЫ СЕМАНТИЧЕСКОГО И СИСТЕМНОГО АНАЛИЗА ОТЗЫВОВ
             </h3>
@@ -1287,8 +1287,8 @@ export default function App() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               
               {/* 1. Useful topics */}
-              <div className="p-5 border border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-850/40 rounded-2xl space-y-4">
-                <h4 className="text-xs font-bold text-[#5c9a3d] dark:text-emerald-450 uppercase tracking-wider flex items-center gap-1">
+              <div className="p-5 border border-border bg-slate-50/60 dark:bg-slate-800/40 rounded-2xl space-y-4">
+                <h4 className="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider flex items-center gap-1">
                   💡 Полезные разделы программы
                 </h4>
                 <div className="space-y-3">
@@ -1296,7 +1296,7 @@ export default function App() {
                     <div key={idx} className="space-y-1 text-left">
                       <div className="flex justify-between items-center text-xs font-bold text-slate-800 dark:text-slate-200">
                         <span className="truncate max-w-[190px]">{ins.label}</span>
-                        <span className="bg-emerald-100 dark:bg-emerald-950/40 text-[#5c9a3d] text-[10px] px-2 py-0.5 rounded font-black">
+                        <span className="bg-emerald-100 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-[10px] px-2 py-0.5 rounded font-semibold">
                           {ins.count} упом.
                         </span>
                       </div>
@@ -1312,8 +1312,8 @@ export default function App() {
               </div>
 
               {/* 2. Improvement proposals */}
-              <div className="p-5 border border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-850/40 rounded-2xl space-y-4">
-                <h4 className="text-xs font-bold text-indigo-505 dark:text-indigo-400 uppercase tracking-wider flex items-center gap-1">
+              <div className="p-5 border border-border bg-slate-50/60 dark:bg-slate-800/40 rounded-2xl space-y-4">
+                <h4 className="text-xs font-bold text-indigo-500 dark:text-indigo-400 uppercase tracking-wider flex items-center gap-1">
                   🔧 Что просят скорректировать
                 </h4>
                 <div className="space-y-3">
@@ -1321,7 +1321,7 @@ export default function App() {
                     <div key={idx} className="space-y-1 text-left">
                       <div className="flex justify-between items-center text-xs font-bold text-slate-800 dark:text-slate-200">
                         <span className="truncate max-w-[190px]">{ins.label}</span>
-                        <span className="bg-indigo-100 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-300 text-[10px] px-2 py-0.5 rounded font-black">
+                        <span className="bg-indigo-100 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-300 text-[10px] px-2 py-0.5 rounded font-semibold">
                           {ins.count} упом.
                         </span>
                       </div>
@@ -1337,8 +1337,8 @@ export default function App() {
               </div>
 
               {/* 3. Organizational logs */}
-              <div className="p-5 border border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-850/40 rounded-2xl space-y-4">
-                <h4 className="text-xs font-bold text-amber-600 dark:text-amber-450 uppercase tracking-wider flex items-center gap-1">
+              <div className="p-5 border border-border bg-slate-50/60 dark:bg-slate-800/40 rounded-2xl space-y-4">
+                <h4 className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider flex items-center gap-1">
                   💼 Условия и тайминг лекций
                 </h4>
                 <div className="space-y-3">
@@ -1346,7 +1346,7 @@ export default function App() {
                     <div key={idx} className="space-y-1 text-left">
                       <div className="flex justify-between items-center text-xs font-bold text-slate-800 dark:text-slate-200">
                         <span className="truncate max-w-[190px]">{ins.label}</span>
-                        <span className="bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 text-[10px] px-2 py-0.5 rounded font-black">
+                        <span className="bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 text-[10px] px-2 py-0.5 rounded font-semibold">
                           {ins.count} упом.
                         </span>
                       </div>
@@ -1364,9 +1364,9 @@ export default function App() {
           </div>
 
           {/* Compact response log table with Toggle Limit pagination */}
-          <div className="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <div className="space-y-4 pt-4 border-t border-border">
             <div className="flex items-center justify-between">
-              <h4 className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
                 <BookOpen className="w-4 h-4 text-indigo-500" />
                 ОТВЕТЫ СЛУШАТЕЛЕЙ ВЫБРАННОГО ПОТОКА
               </h4>
@@ -1375,10 +1375,10 @@ export default function App() {
               </span>
             </div>
 
-            <div className="overflow-x-auto rounded-2xl border border-slate-150 dark:border-slate-800">
-              <table className="w-full text-xs text-left border-collapse bg-white dark:bg-slate-900">
+            <div className="overflow-x-auto rounded-2xl border border-border">
+              <table className="w-full text-xs text-left border-collapse bg-card">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 font-extrabold uppercase text-[10px] tracking-wider">
+                  <tr className="bg-slate-50 dark:bg-slate-800/80 text-muted-foreground border-b border-border font-semibold uppercase text-[10px] tracking-wider">
                     <th className="p-3">Дата опроса</th>
                     <th className="p-3">Слушатель (Курс)</th>
                     <th className="p-3">Канал набора</th>
@@ -1388,12 +1388,12 @@ export default function App() {
                     <th className="p-3">Рекомендация</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-medium text-slate-850 dark:text-slate-200">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-medium text-slate-800 dark:text-slate-200">
                   {filteredFeedback.slice(0, showAllResponses ? filteredFeedback.length : 8).map((record, k) => (
                     <tr key={k} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
                       <td className="p-3 whitespace-nowrap text-slate-400">{record.timestamp.split(" ")[0]}</td>
                       <td className="p-3 font-semibold text-slate-800 dark:text-slate-100">{record.course}</td>
-                      <td className="p-3 text-slate-600 dark:text-slate-400">{record.source}</td>
+                      <td className="p-3 text-muted-foreground">{record.source}</td>
                       <td className="p-3 text-center">
                         <span className="font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-100 dark:border-emerald-900">
                           {record.practicalValueScore} ★
@@ -1413,7 +1413,7 @@ export default function App() {
                           "px-2 py-0.5 text-[10px] rounded-full border shadow-sm font-bold uppercase",
                           record.overallSatisfaction === "Полностью удовлетворен(а)" && "bg-emerald-100 text-emerald-800 border-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-300 dark:border-emerald-900/50",
                           record.overallSatisfaction === "В основном удовлетворен(а)" && "bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-950/30 dark:text-blue-300 dark:border-blue-900/50",
-                          record.overallSatisfaction === "Частично удовлетворен(а)" && "bg-amber-100 text-amber-850 border-amber-200 dark:bg-amber-950/30 dark:text-amber-300 dark:border-amber-900/50"
+                          record.overallSatisfaction === "Частично удовлетворен(а)" && "bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-950/30 dark:text-amber-300 dark:border-amber-900/50"
                         )}>
                           {record.overallSatisfaction}
                         </span>
@@ -1421,7 +1421,7 @@ export default function App() {
                       <td className="p-3">
                         <span className={cn(
                           "px-2.5 py-0.5 rounded-full text-[10px] font-bold border uppercase",
-                          record.wouldRecommend === "Да" ? "bg-purple-100 text-purple-750 border-purple-200 dark:bg-purple-950/30 dark:text-purple-300 dark:border-purple-900/50" : "bg-slate-100 text-slate-500 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700"
+                          record.wouldRecommend === "Да" ? "bg-purple-100 text-purple-700 border-purple-200 dark:bg-purple-950/30 dark:text-purple-300 dark:border-purple-900/50" : "bg-slate-100 text-slate-500 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700"
                         )}>
                           {record.wouldRecommend === "Да" ? "Да" : "Сомневается"}
                         </span>
@@ -1436,7 +1436,7 @@ export default function App() {
               <div className="flex justify-center">
                 <button
                   onClick={() => setShowAllResponses(prev => !prev)}
-                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-extrabold uppercase tracking-widest rounded-xl transition-all active:scale-95 flex items-center gap-1.5 cursor-pointer border border-slate-205 dark:border-slate-700"
+                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold uppercase tracking-widest rounded-xl transition-all active:scale-95 flex items-center gap-1.5 cursor-pointer border border-slate-200 dark:border-slate-700"
                 >
                   {showAllResponses ? (
                     <>
@@ -1464,7 +1464,7 @@ export default function App() {
           <div className="flex items-center gap-3 border-b border-white/10 pb-6 mb-8">
             <CalendarCheck2 className="w-8 h-8 text-indigo-400" />
             <div>
-              <h2 id="key-instructions-title" className="text-xl md:text-2xl font-black tracking-tight text-white uppercase">
+              <h2 id="key-instructions-title" className="text-xl md:text-2xl font-semibold tracking-tight text-white uppercase">
                 Простая инструкция: как пользоваться дорожной картой
               </h2>
               <p className="text-xs text-indigo-200 mt-1 uppercase font-semibold tracking-wider">
@@ -1478,7 +1478,7 @@ export default function App() {
               <div className="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-300 font-bold flex items-center justify-center text-sm border border-indigo-400/20">
                 1
               </div>
-              <h4 className="font-extrabold text-white text-base">Изучите этапы и исполнителей</h4>
+              <h4 className="font-semibold text-white text-base">Изучите этапы и исполнителей</h4>
               <p className="text-xs text-indigo-100/80 leading-relaxed">
                 Дорожная карта состоит из 18 последовательных шагов. Каждый этап окрашен в соответствии со своей зоной ответственности: красный — задачи компании, синий — задачи вуза, а фиолетовый — совместные действия.
               </p>
@@ -1488,7 +1488,7 @@ export default function App() {
               <div className="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-300 font-bold flex items-center justify-center text-sm border border-indigo-400/20">
                 2
               </div>
-              <h4 className="font-extrabold text-white text-base">Проверяйте связи между этапами</h4>
+              <h4 className="font-semibold text-white text-base">Проверяйте связи между этапами</h4>
               <p className="text-xs text-indigo-100/80 leading-relaxed">
                 Код программы устроен так, что вы не можете запустить некоторые шаги, пока не завершены предшествующие в графе. Просто наведите курсор на любую карточку, и система автоматически подсветит её связи.
               </p>
@@ -1498,7 +1498,7 @@ export default function App() {
               <div className="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-300 font-bold flex items-center justify-center text-sm border border-indigo-400/20">
                 3
               </div>
-              <h4 className="font-extrabold text-white text-base">Отмечайте выполнение задач</h4>
+              <h4 className="font-semibold text-white text-base">Отмечайте выполнение задач</h4>
               <p className="text-xs text-indigo-100/80 leading-relaxed">
                 Кликните по круглому чекбоксу на карточке или откройте её подробное описание. Вы можете переводить этапы в статус «В процессе» или «Выполнено». Общий прогресс-бар вверху обновится автоматически.
               </p>
@@ -1508,7 +1508,7 @@ export default function App() {
               <div className="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-300 font-bold flex items-center justify-center text-sm border border-indigo-400/20">
                 4
               </div>
-              <h4 className="font-extrabold text-white text-base">Будьте внимательны при откатах</h4>
+              <h4 className="font-semibold text-white text-base">Будьте внимательны при откатах</h4>
               <p className="text-xs text-indigo-100/80 leading-relaxed">
                 Если вы решите вернуть выполненный ранее этап в работу, система предупредит вас о том, что связанные последующие задачи тоже будут сброшены. Это сохраняет логику планирования.
               </p>
@@ -1518,7 +1518,7 @@ export default function App() {
               <div className="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-300 font-bold flex items-center justify-center text-sm border border-indigo-400/20">
                 5
               </div>
-              <h4 className="font-extrabold text-white text-base">Настраивайте адреса и оповещайте</h4>
+              <h4 className="font-semibold text-white text-base">Настраивайте адреса и оповещайте</h4>
               <p className="text-xs text-indigo-100/80 leading-relaxed">
                 Внизу страницы вы можете настроить адреса электронной почты для участников команды и в один клик отправить им уведомление с текущим процентом готовности программы.
               </p>
@@ -1528,7 +1528,7 @@ export default function App() {
               <div className="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-300 font-bold flex items-center justify-center text-sm border border-indigo-400/20">
                 6
               </div>
-              <h4 className="font-extrabold text-white text-base">Распечатайте официальный документ</h4>
+              <h4 className="font-semibold text-white text-base">Распечатайте официальный документ</h4>
               <p className="text-xs text-indigo-100/80 leading-relaxed">
                 Нажмите кнопку «Распечатать / PDF» на самом верху страницы. Наша система скроет все лишние экранные кнопки и сформирует идеально чистую печатную версию регламента для подписи и визирования.
               </p>
@@ -1539,7 +1539,7 @@ export default function App() {
 
       {/* Printable Only Corporate Section (Becomes visible on window.print() via custom @media print style) */}
       <section className="print-only-signature mt-16 max-w-7xl mx-auto px-4 md:px-8 text-black border-t-2 border-dashed pt-12 space-y-8">
-        <h2 className="text-xl font-extrabold text-center uppercase tracking-wider text-black">Регламент Прохождения Образовательной Программы ДПО</h2>
+        <h2 className="text-xl font-semibold text-center uppercase tracking-wider text-black">Регламент Прохождения Образовательной Программы ДПО</h2>
         <p className="text-xs text-neutral-800 leading-relaxed text-justify text-slate-800">
           Настоящий документ является утвержденным графиком запуска и прохождения образовательной программы ДПО. Интегрированные циклы взаимосвязи между Компанией и ВУЗом соответствуют направленному ациклическому графу (DAG) из 18 этапов. Ниже приводится плоская таблица этапов, а также официальная экспресс-сводка результатов опросов прошлых потоков.
         </p>
@@ -1575,29 +1575,29 @@ export default function App() {
 
         {/* PRINT DASHBOARD: Compact elements block per PDF print directives */}
         <div className="border border-slate-900 rounded-xl p-4 text-black space-y-4 text-xs mt-6 break-inside-avoid">
-          <h3 className="font-extrabold text-[12px] uppercase border-b border-black pb-2 tracking-wide">
+          <h3 className="font-semibold text-[12px] uppercase border-b border-black pb-2 tracking-wide">
             Официальная экспресс-сводка по обратной связи слушателей (всего 25 заполненных анкет)
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <div>
               <p className="text-gray-600">Средняя практическая значимость:</p>
-              <p className="font-extrabold text-sm">4.4 из 5.0 (88%)</p>
+              <p className="font-semibold text-sm">4.4 из 5.0 (88%)</p>
             </div>
             <div>
               <p className="text-gray-600">Удовлетворённость методами:</p>
-              <p className="font-extrabold text-sm">4.5 из 5.0 (90%)</p>
+              <p className="font-semibold text-sm">4.5 из 5.0 (90%)</p>
             </div>
             <div>
               <p className="text-gray-600">Полная удовлетворённость курсом:</p>
-              <p className="font-extrabold text-sm">76.0% слушателей</p>
+              <p className="font-semibold text-sm">76.0% слушателей</p>
             </div>
             <div>
               <p className="text-gray-600">Готовность рекомендовать:</p>
-              <p className="font-extrabold text-sm">92.0% слушателей</p>
+              <p className="font-semibold text-sm">92.0% слушателей</p>
             </div>
             <div>
               <p className="text-gray-600">Соответствие ожиданиям:</p>
-              <p className="font-extrabold text-sm">96.0% (полное / в основном)</p>
+              <p className="font-semibold text-sm">96.0% (полное / в основном)</p>
             </div>
           </div>
           
@@ -1639,9 +1639,9 @@ export default function App() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-850 mt-auto py-8 text-center text-xs text-slate-500 dark:text-slate-400 no-print">
+      <footer className="bg-card border-t border-border mt-auto py-8 text-center text-xs text-muted-foreground no-print">
         <p className="font-bold">© 2026 Дорожная Карта Запуска Образовательной Программы ДПО</p>
-        <p className="mt-1 text-slate-400 dark:text-slate-500">Система разработана для упрощения коммуникации и проектного менеджмента.</p>
+        <p className="mt-1 text-muted-foreground">Система разработана для упрощения коммуникации и проектного менеджмента.</p>
       </footer>
     </div>
   );

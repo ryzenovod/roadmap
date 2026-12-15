@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;550&display=swap');
 @import "tailwindcss";
 
-@variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -82,4 +82,149 @@
 
 .print-only-signature {
   display: none;
+}
+
+/* Ready-made shadcn/ui New York theme; role colors from Radix Colors.
+   See THIRD_PARTY_DESIGN_LICENSES.md for sources and MIT notices. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-company: var(--company);
+  --color-company-border: var(--company-border);
+  --color-company-text: var(--company-text);
+  --color-company-badge: var(--company-badge);
+  --color-university: var(--university);
+  --color-university-border: var(--university-border);
+  --color-university-text: var(--university-text);
+  --color-university-badge: var(--university-badge);
+  --color-joint: var(--joint);
+  --color-joint-border: var(--joint-border);
+  --color-joint-text: var(--joint-text);
+  --color-joint-badge: var(--joint-badge);
+}
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0% 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0% 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0% 0 0);
+  --primary: oklch(0% 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --company: #feebec;
+  --company-border: #f4a9aa;
+  --company-text: #ce2c31;
+  --company-badge: #ffcdce;
+  --university: #e6f4fe;
+  --university-border: #8ec8f6;
+  --university-text: #0d74ce;
+  --university-badge: #c2e5ff;
+  --joint: #f7edfe;
+  --joint-border: #d1afec;
+  --joint-text: #8145b5;
+  --joint-badge: #ead5f9;
+  color-scheme: light;
+}
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.371 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --company: #3b1219;
+  --company-border: #8c333a;
+  --company-text: #ff9592;
+  --company-badge: #611623;
+  --university: #0d2847;
+  --university-border: #205d9e;
+  --university-text: #70b8ff;
+  --university-badge: #004074;
+  --joint: #301c3b;
+  --joint-border: #664282;
+  --joint-text: #d19dff;
+  --joint-badge: #48295c;
+  color-scheme: dark;
+}
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground; }
+}
+@media print {
+  :root.dark {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0% 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0% 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0% 0 0);
+  --primary: oklch(0% 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --company: #feebec;
+  --company-border: #f4a9aa;
+  --company-text: #ce2c31;
+  --company-badge: #ffcdce;
+  --university: #e6f4fe;
+  --university-border: #8ec8f6;
+  --university-text: #0d74ce;
+  --university-badge: #c2e5ff;
+  --joint: #f7edfe;
+  --joint-border: #d1afec;
+  --joint-text: #8145b5;
+  --joint-badge: #ead5f9;
+    color-scheme: light;
+  }
+  .dark .print-container, .dark .print-container * {
+    color: #202020 !important;
+  }
 }

@@ -53,10 +53,10 @@ export function DetailModal({
   const sideLabel = getSideTextInRussian(node.side);
   const sideBorderLeft =
     node.side === "К"
-      ? "border-l-8 border-[#b85450]"
+      ? "border-l-8 border-company-border"
       : node.side === "В"
-      ? "border-l-8 border-[#6c8ebf]"
-      : "border-l-8 border-[#8E55B5]";
+      ? "border-l-8 border-university-border"
+      : "border-l-8 border-joint-border";
 
   const sideTagBg =
     node.side === "К"
@@ -124,21 +124,21 @@ export function DetailModal({
       <div
         ref={modalRef}
         className={cn(
-          "w-full max-w-2xl bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 rounded-[24px] shadow-2xl overflow-hidden max-h-[90vh] sm:max-h-[85vh] border border-slate-200 dark:border-slate-800 flex flex-col transition-transform animate-in zoom-in-95 duration-200",
+          "w-full max-w-2xl bg-card text-slate-900 dark:text-slate-100 rounded-[24px] shadow-2xl overflow-hidden max-h-[90vh] sm:max-h-[85vh] border border-border flex flex-col transition-transform animate-in zoom-in-95 duration-200",
           sideBorderLeft
         )}
       >
         {/* Sticky detail header */}
-        <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 px-6 py-4 bg-slate-50 dark:bg-slate-800/80">
+        <div className="flex items-center justify-between border-b border-border px-6 py-4 bg-slate-50 dark:bg-slate-800/80">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-black tracking-widest text-[#5f6368] dark:text-slate-400 uppercase">
+            <span className="text-xs font-semibold tracking-widest text-[#5f6368] dark:text-slate-400 uppercase">
               ЭТАП #{node.id}
             </span>
             <span className={cn("text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full", sideTagBg)}>
               {sideLabel}
             </span>
             <span className="text-[10px] font-bold uppercase tracking-wider bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200 px-2 py-0.5 rounded-full flex items-center gap-1">
-              <LucideIcons.Clock className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
+              <LucideIcons.Clock className="w-3.5 h-3.5 text-muted-foreground" />
               {node.duration}
             </span>
           </div>
@@ -156,15 +156,15 @@ export function DetailModal({
         <div className="p-6 overflow-y-auto space-y-6">
           {/* Main Title Heading */}
           <div>
-            <h2 id="modal-title" className="text-2xl font-black text-slate-950 dark:text-white leading-tight">
+            <h2 id="modal-title" className="text-2xl font-semibold text-foreground leading-tight">
               {node.title}
             </h2>
           </div>
 
           {/* Description section - Opaque White Surface with subtle border */}
           <div>
-            <h4 className="text-xs font-black tracking-widest text-slate-400 dark:text-slate-500 uppercase mb-2">Описание этапа</h4>
-            <div className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-800/80">
+            <h4 className="text-xs font-semibold tracking-widest text-muted-foreground uppercase mb-2">Описание этапа</h4>
+            <div className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-border/80">
               {node.description || "Описание не указано в исходном роадмапе."}
             </div>
           </div>
@@ -172,7 +172,7 @@ export function DetailModal({
           {/* Resource dual grid box - strictly opaque containers with border */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="bg-sky-50 dark:bg-sky-950/20 border border-sky-100 dark:border-sky-900/50 rounded-2xl p-4 flex flex-col gap-1.5 shadow-sm">
-              <div className="text-xs font-black uppercase tracking-widest text-sky-700 dark:text-sky-300 flex items-center gap-1">
+              <div className="text-xs font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-300 flex items-center gap-1">
                 <span className="text-base" role="img" aria-label="Inbox">📥</span> Входные данные / ресурсы
               </div>
               <p className="text-xs text-slate-900 dark:text-slate-100 font-semibold leading-relaxed">
@@ -180,7 +180,7 @@ export function DetailModal({
               </p>
             </div>
             <div className="bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/50 rounded-2xl p-4 flex flex-col gap-1.5 shadow-sm">
-              <div className="text-xs font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-300 flex items-center gap-1">
+              <div className="text-xs font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-300 flex items-center gap-1">
                 <span className="text-base" role="img" aria-label="Output">📤</span> Выходной результат
               </div>
               <p className="text-xs text-slate-900 dark:text-slate-100 font-semibold leading-relaxed">
@@ -192,15 +192,15 @@ export function DetailModal({
           {/* Meta rows with Opaque styling */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <h4 className="text-xs font-black tracking-widest text-slate-400 dark:text-slate-500 uppercase mb-1.5">Выполняют / ответственные</h4>
-              <div className="flex items-center gap-2 p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-800 text-sm font-semibold text-slate-800 dark:text-slate-200">
+              <h4 className="text-xs font-semibold tracking-widest text-muted-foreground uppercase mb-1.5">Выполняют / ответственные</h4>
+              <div className="flex items-center gap-2 p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-border text-sm font-semibold text-slate-800 dark:text-slate-200">
                 <LucideIcons.Users className="w-4 h-4 text-slate-400" />
                 <span>{node.responsible}</span>
               </div>
             </div>
             <div>
-              <h4 className="text-xs font-black tracking-widest text-slate-400 dark:text-slate-500 uppercase mb-1.5">Тип процесса</h4>
-              <div className="flex items-center gap-2 p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-800 text-sm font-semibold text-slate-800 dark:text-slate-200">
+              <h4 className="text-xs font-semibold tracking-widest text-muted-foreground uppercase mb-1.5">Тип процесса</h4>
+              <div className="flex items-center gap-2 p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-border text-sm font-semibold text-slate-800 dark:text-slate-200">
                 <LucideIcons.BrainCircuit className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
                 <span>{getProcessTypeText(node.side)}</span>
               </div>
@@ -208,11 +208,11 @@ export function DetailModal({
           </div>
 
           {/* Graph relationships Section representing strict DAG links */}
-          <div className="border-t border-slate-100 dark:border-slate-800 pt-5">
-            <h3 className="text-xs font-black tracking-widest text-slate-400 dark:text-slate-500 uppercase mb-3">Связи в ациклическом графе (DAG)</h3>
+          <div className="border-t border-border pt-5">
+            <h3 className="text-xs font-semibold tracking-widest text-muted-foreground uppercase mb-3">Связи в ациклическом графе (DAG)</h3>
             <div className="space-y-3">
               <div>
-                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1 mb-1.5">
+                <span className="text-xs font-bold text-muted-foreground flex items-center gap-1 mb-1.5">
                   <LucideIcons.CornerLeftDown className="w-3.5 h-3.5 text-emerald-500" />
                   Требуется завершить до старта:
                 </span>
@@ -220,18 +220,18 @@ export function DetailModal({
                   <div className="flex flex-col gap-1.5">
                     {allParents.map(parent => (
                       <div key={parent.id} className="text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/50 p-2 rounded-lg flex items-center gap-2">
-                        <span className="bg-emerald-500 text-white font-black px-1.5 py-0.5 rounded text-[10px]">#{parent.id}</span>
+                        <span className="bg-emerald-500 text-white font-semibold px-1.5 py-0.5 rounded text-[10px]">#{parent.id}</span>
                         <span className="text-slate-800 dark:text-slate-200">{parent.title}</span>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <span className="text-xs font-medium text-slate-400 dark:text-slate-500 italic pl-5">Нет (стартовый этап)</span>
+                  <span className="text-xs font-medium text-muted-foreground italic pl-5">Нет (стартовый этап)</span>
                 )}
               </div>
 
               <div className="pt-2">
-                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1 mb-1.5">
+                <span className="text-xs font-bold text-muted-foreground flex items-center gap-1 mb-1.5">
                   <LucideIcons.CornerRightUp className="w-3.5 h-3.5 text-amber-500" />
                   Разблокирует после завершения:
                 </span>
@@ -239,28 +239,28 @@ export function DetailModal({
                   <div className="flex flex-col gap-1.5">
                     {allChildren.map(child => (
                       <div key={child.id} className="text-xs font-semibold bg-amber-50 dark:bg-amber-950/20 border border-amber-100 dark:border-amber-900/50 p-2 rounded-lg flex items-center gap-2">
-                        <span className="bg-amber-400 text-slate-900 font-black px-1.5 py-0.5 rounded text-[10px]">#{child.id}</span>
+                        <span className="bg-amber-400 text-slate-900 font-semibold px-1.5 py-0.5 rounded text-[10px]">#{child.id}</span>
                         <span className="text-slate-800 dark:text-slate-200">{child.title}</span>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <span className="text-xs font-medium text-slate-400 dark:text-slate-500 italic pl-5">Нет (финальный этап)</span>
+                  <span className="text-xs font-medium text-muted-foreground italic pl-5">Нет (финальный этап)</span>
                 )}
               </div>
             </div>
           </div>
 
           {/* Interactive State Status Box */}
-          <div className="border-t border-slate-100 dark:border-slate-800 pt-5 bg-slate-55 dark:bg-slate-800/45 p-4 rounded-2xl border border-slate-150 dark:border-slate-800">
-            <h4 className="text-xs font-black tracking-widest text-slate-400 dark:text-slate-500 uppercase mb-3">Управление статусом</h4>
+          <div className="border-t border-border pt-5 bg-slate-50 dark:bg-slate-800/45 p-4 rounded-2xl border border-border">
+            <h4 className="text-xs font-semibold tracking-widest text-muted-foreground uppercase mb-3">Управление статусом</h4>
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-bold text-slate-900 dark:text-slate-200">Текущий статус:</span>
                   <span className={cn(
-                    "px-2.5 py-1 text-xs uppercase font-extrabold rounded-full border shadow-sm",
-                    status === "done" && "bg-emerald-100 text-emerald-1000 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-900",
+                    "px-2.5 py-1 text-xs uppercase font-semibold rounded-full border shadow-sm",
+                    status === "done" && "bg-emerald-100 text-emerald-950 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-900",
                     status === "in_progress" && "bg-amber-100 text-[#a05a00] border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-900",
                     status === "available" && "bg-sky-100 text-[#0060a0] border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-900",
                     status === "blocked" && "bg-slate-100 text-slate-500 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700"
@@ -281,14 +281,14 @@ export function DetailModal({
               {/* Status workflow action buttons */}
               <div className="flex flex-wrap gap-2">
                 {status === "blocked" && (
-                  <button disabled className="px-4 py-2 text-xs font-bold text-slate-400 bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 rounded-xl cursor-not-allowed">
+                  <button disabled className="px-4 py-2 text-xs font-bold text-slate-400 bg-slate-50 dark:bg-slate-800/40 border border-border rounded-xl cursor-not-allowed">
                     Начать невозможно
                   </button>
                 )}
                 {status === "available" && (
                   <button
                     onClick={() => onSetStatus("in_progress")}
-                    className="px-4 py-2 text-xs font-extrabold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 transition-all rounded-xl shadow-md cursor-pointer flex items-center gap-1"
+                    className="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 transition-all rounded-xl shadow-md cursor-pointer flex items-center gap-1"
                   >
                     <LucideIcons.Play className="w-3.5 h-3.5 fill-white" />
                     Начать этап
@@ -298,7 +298,7 @@ export function DetailModal({
                   <div className="flex gap-2">
                     <button
                       onClick={() => onSetStatus("done")}
-                      className="px-4 py-2 text-xs font-extrabold text-white bg-emerald-600 hover:bg-emerald-700 active:scale-95 transition-all rounded-xl shadow-md cursor-pointer flex items-center gap-1"
+                      className="px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 active:scale-95 transition-all rounded-xl shadow-md cursor-pointer flex items-center gap-1"
                     >
                       <LucideIcons.Check className="w-3.5 h-3.5 stroke-[3]" />
                       Отметить выполненным
@@ -308,7 +308,7 @@ export function DetailModal({
                 {status === "done" && (
                   <button
                     onClick={() => onSetStatus("available")}
-                    className="px-4 py-2 text-xs font-extrabold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 transition-all rounded-xl border border-slate-205 dark:border-slate-600 shadow-sm cursor-pointer flex items-center gap-1"
+                    className="px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 transition-all rounded-xl border border-slate-200 dark:border-slate-600 shadow-sm cursor-pointer flex items-center gap-1"
                   >
                     <LucideIcons.RotateCcw className="w-3.5 h-3.5" />
                     Вернуть в работу
